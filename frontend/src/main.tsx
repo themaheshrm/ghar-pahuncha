@@ -9,7 +9,8 @@ import "./index.css";
 // The home page loads first; the app's screens load when they are opened.
 const Board = lazy(() => import("./pages/Board"));
 const Join = lazy(() => import("./pages/Join"));
-const Preview = lazy(() => import("./pages/Preview"));
+// Dev-only page with fake data: left out of production builds.
+const Preview = import.meta.env.DEV ? lazy(() => import("./pages/Preview")) : null;
 const Start = lazy(() => import("./pages/Start"));
 
 registerNotificationWorker();
@@ -24,7 +25,7 @@ createRoot(document.getElementById("root")!).render(
             <Route path="/start" element={<Start />} />
             <Route path="/join" element={<Join />} />
             <Route path="/g/:groupId" element={<Board />} />
-            <Route path="/preview" element={<Preview />} />
+            {Preview && <Route path="/preview" element={<Preview />} />}
             <Route path="*" element={<Home />} />
           </Routes>
         </Suspense>

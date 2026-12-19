@@ -9,9 +9,9 @@ make it home in time, Lit Home checks in with them gently, and only tells the gr
 
 ## Live demo
 
-**Coming soon:** the hosted link goes here.
+**https://ghar-pahuncha.d223tre9ml2x0r.amplifyapp.com**: live on AWS (Amplify Hosting, with the API on Lambda + API Gateway in ap-south-1, Mumbai).
 
-Runs locally with SAM CLI + LocalStack (scored equally per event rules). The SAM template is deploy-ready for Lambda, API Gateway, DynamoDB, EventBridge and SNS.
+It also runs locally with SAM CLI + LocalStack.
 Judges can run the whole night on their own machine in a few minutes: see [Demo mode](#demo-mode).
 
 ## The problem
@@ -200,7 +200,7 @@ The build command on its own, also for deploying:
 cd backend
 sam validate --lint
 sam build --use-container
-sam deploy                          # settings in samconfig.toml (stack lit-home, ap-southeast-2)
+sam deploy                          # settings in samconfig.toml (stack lit-home, ap-south-1)
 ```
 
 #### Tests
@@ -241,7 +241,7 @@ Without a key the rules decide on their own, with template messages.
 
 ## Deploy
 
-`backend/samconfig.toml` holds the stack settings (stack `lit-home`, region `ap-southeast-2`) and two
+`backend/samconfig.toml` holds the stack settings (stack `lit-home`, region `ap-south-1`) and two
 environments. It has no secrets.
 
 1. **Backend, first deploy.** Pass the Gemini key once, as the NoEcho `ModelApiKey` parameter, from
@@ -276,9 +276,7 @@ hold only the app code.
 - **Real route data.** The base ride time is straight-line distance times a road factor, at a fixed city speed. A routing API (e.g.
   Amazon Location Service) would give real road times, and traffic on top of fog.
 - SMS or WhatsApp alerts, since many people won't confirm an email at 1 a.m.
-- Runs locally with SAM CLI + LocalStack (scored equally per event rules). The SAM template is deploy-ready for Lambda, API Gateway, DynamoDB, EventBridge and SNS. SNS email delivery and the Amplify
-  build haven't been run on a live account yet; the API, checker and notifier are tested locally (moto,
-  LocalStack) and over HTTP.
+- SNS email delivery is deployed but needs each friend to confirm the subscription email before alerts reach them.
 
 ## Screenshots
 

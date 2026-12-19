@@ -9,7 +9,7 @@ version = 0.1
 
 [default.global.parameters]
 stack_name = "lit-home"
-region = "ap-southeast-2"
+region = "ap-south-1"
 
 [default.build.parameters]
 use_container = true
@@ -24,11 +24,11 @@ s3_prefix = "lit-home"
 capabilities = "CAPABILITY_IAM"
 confirm_changeset = false
 fail_on_empty_changeset = false
-parameter_overrides = "ModelProvider=\"gemini\" AgentTimeoutS=\"25\" SnsEnabled=\"true\" AllowedOrigin=\"*\" AppUrl=\"\" DemoFogOverride=\"\" DemoTimeScale=\"\""
+parameter_overrides = "ModelProvider=\"gemini\" AgentTimeoutS=\"25\" SnsEnabled=\"true\" AllowedOrigin=\"https://ghar-pahuncha.d223tre9ml2x0r.amplifyapp.com\" AppUrl=\"https://ghar-pahuncha.d223tre9ml2x0r.amplifyapp.com\" DemoFogOverride=\"\" DemoTimeScale=\"\""
 
 [demo.global.parameters]
 stack_name = "lit-home"
-region = "ap-southeast-2"
+region = "ap-south-1"
 
 [demo.deploy.parameters]
 resolve_s3 = true
@@ -36,4 +36,4 @@ s3_prefix = "lit-home"
 capabilities = "CAPABILITY_IAM"
 confirm_changeset = false
 fail_on_empty_changeset = false
-parameter_overrides = "ModelProvider=\"gemini\" AgentTimeoutS=\"25\" SnsEnabled=\"true\" AllowedOrigin=\"*\" AppUrl=\"\" DemoFogOverride=\"dense\" DemoTimeScale=\"20\""
+parameter_overrides = "ModelProvider=\"gemini\" AgentTimeoutS=\"25\" SnsEnabled=\"true\" AllowedOrigin=\"https://ghar-pahuncha.d223tre9ml2x0r.amplifyapp.com\" AppUrl=\"https://ghar-pahuncha.d223tre9ml2x0r.amplifyapp.com\" DemoFogOverride=\"dense\" DemoTimeScale=\"20\""

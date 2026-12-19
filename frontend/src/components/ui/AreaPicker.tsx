@@ -82,7 +82,7 @@ export default function AreaPicker({ label, value, onChange, precision = 2, hint
             </button>
           );
         })}
-        {matches.length === 0 && <p className="py-1.5 text-sm text-slate-300/60">No area by that name. Try a nearby one.</p>}
+        {matches.length === 0 && !value && <p className="py-1.5 text-sm text-slate-300/60">No area by that name. Try a nearby one.</p>}
       </div>
       {value && value.label.startsWith("Near ") && (
         <p className="mt-2 text-xs text-slate-300/65">Located: {value.label.toLowerCase()} (rounded, not exact)</p>

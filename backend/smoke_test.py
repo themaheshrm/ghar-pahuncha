@@ -22,7 +22,7 @@ class Api:
         self.base = base.rstrip("/")
 
     def call(self, method: str, path: str, body=None, token: str | None = None):
-        headers = {"Content-Type": "application/json"}
+        headers = {"Content-Type": "application/json", "Origin": "http://localhost:5173"}
         if token:
             headers["Authorization"] = f"Bearer {token}"
         data = json.dumps(body).encode() if body is not None else None
